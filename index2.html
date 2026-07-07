@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #0f0f13;
+      --surface:  #18181f;
+      --border:   #2a2a38;
+      --accent:   #7c6dfa;
+      --accent2:  #c084fc;
+      --text:     #e8e8f0;
+      --muted:    #8888a8;
+      --white:    #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.2rem 2rem;
+      background: rgba(15,15,19,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: .9rem;
+      font-weight: 500; letter-spacing: .04em; text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 900px; margin: 0 auto;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-block;
+      font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--accent); border: 1px solid var(--accent);
+      padding: .3rem .8rem; border-radius: 2rem; margin-bottom: 1.5rem;
+    }
+    #hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -.03em;
+      margin-bottom: 1.2rem;
+    }
+    #hero h1 em {
+      font-family: 'Lora', serif; font-style: italic; font-weight: 400;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    #hero p {
+      font-size: 1.15rem; color: var(--muted); max-width: 520px; margin-bottom: 2.5rem;
+    }
+    .hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      padding: .8rem 1.8rem; border-radius: .5rem; font-size: .95rem;
+      font-family: inherit; font-weight: 600; cursor: pointer;
+      text-decoration: none; transition: all .2s;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: var(--white); border: none;
+    }
+    .btn-primary:hover { opacity: .85; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* ── SECTION BASE ── */
+    section { padding: 6rem 2rem; max-width: 900px; margin: 0 auto; }
+    .section-label {
+      font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    section h2 {
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700;
+      letter-spacing: -.02em; margin-bottom: 3rem;
+    }
+    .divider {
+      width: 100%; height: 1px; background: var(--border);
+      max-width: 900px; margin: 0 auto;
+    }
+
+    /* ── ABOUT ── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+    .about-text p { color: var(--muted); margin-bottom: 1rem; }
+    .skills-list { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.5rem; }
+    .skill-tag {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); padding: .35rem .9rem; border-radius: .4rem;
+      font-size: .85rem; font-weight: 500;
+    }
+    .stat-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: .75rem; padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 1.2rem;
+    }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num { font-size: 2.2rem; font-weight: 700; color: var(--accent); line-height: 1; }
+    .stat-desc { font-size: .88rem; color: var(--muted); margin-top: .2rem; }
+
+    /* ── PROJECTS ── */
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: .75rem; padding: 1.8rem;
+      transition: border-color .2s, transform .2s;
+    }
+    .project-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .project-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .project-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: .5rem; }
+    .project-card p { color: var(--muted); font-size: .9rem; margin-bottom: 1.2rem; }
+    .project-tags { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .project-tags span {
+      font-size: .75rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--accent2); background: rgba(192,132,252,.08);
+      padding: .2rem .6rem; border-radius: .3rem;
+    }
+
+    /* ── CONTACT ── */
+    .contact-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 3rem; text-align: center;
+    }
+    .contact-box p { color: var(--muted); margin-bottom: 2rem; max-width: 420px; margin-inline: auto; margin-bottom: 2rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem; color: var(--muted);
+      font-size: .85rem; border-top: 1px solid var(--border);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <span class="logo">YourName.dev</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <span class="hero-tag">✦ Open to opportunities</span>
+    <h1>Hi, I'm <em>Your Name</em> — a web developer &amp; student.</h1>
+    <p>I build things for the web. Currently studying and learning HTML, CSS, and beyond.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View my work</a>
+      <a href="#contact" class="btn btn-outline">Get in touch</a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">About me</p>
+    <h2>Who I am</h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I'm a student passionate about front-end development. I enjoy turning ideas into clean, functional websites using HTML and CSS.</p>
+        <p>When I'm not coding, you'll find me [write something about yourself here — hobbies, interests, etc.].</p>
+        <div class="skills-list">
+          <span class="skill-tag">HTML</span>
+          <span class="skill-tag">CSS</span>
+          <span class="skill-tag">Responsive Design</span>
+          <span class="skill-tag">GitHub</span>
+          <span class="skill-tag">VS Code</span>
+        </div>
+      </div>
+      <div class="stat-box">
+        <div class="stat">
+          <span class="stat-num">3</span>
+          <span class="stat-desc">Projects completed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">1</span>
+          <span class="stat-desc">Year learning to code</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-desc">Curiosity to learn</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <p class="section-label">My work</p>
+    <h2>Projects</h2>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon">🌐</div>
+        <h3>This Portfolio</h3>
+        <p>A personal portfolio site built from scratch using only HTML and CSS to showcase my skills and projects.</p>
+        <div class="project-tags">
+          <span>HTML</span><span>CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🛒</div>
+        <h3>Project Two</h3>
+        <p>Describe your second project here. What did it do? What did you learn while building it?</p>
+        <div class="project-tags">
+          <span>HTML</span><span>CSS</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">📝</div>
+        <h3>Project Three</h3>
+        <p>Describe your third project here. What problem did it solve? What are you proud of?</p>
+        <div class="project-tags">
+          <span>HTML</span><span>CSS</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <p class="section-label">Get in touch</p>
+    <h2>Contact me</h2>
+    <div class="contact-box">
+      <p>I'm always open to feedback, collaboration, or just a friendly hello. Feel free to reach out!</p>
+      <div class="contact-links">
+        <a href="mailto:your@email.com" class="btn btn-primary">✉ Email me</a>
+        <a href="https://github.com/yourusername" target="_blank" class="btn btn-outline">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Built with HTML &amp; CSS · © 2026 Your Name</p>
+  </footer>
+
+</body>
+</html>
